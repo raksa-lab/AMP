@@ -1,0 +1,894 @@
+<!doctype html>
+<html ⚡ lang="en">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://cdn.ampproject.org/v0.js"></script>
+  
+  <script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
+  <script async custom-element="amp-animation" src="https://cdn.ampproject.org/v0/amp-animation-0.1.js"></script>
+  <script async custom-element="amp-position-observer" src="https://cdn.ampproject.org/v0/amp-position-observer-0.1.js"></script>
+  <script async custom-element="amp-video" src="https://cdn.ampproject.org/v0/amp-video-0.1.js"></script>
+  <script async custom-element="amp-accordion" src="https://cdn.ampproject.org/v0/amp-accordion-0.1.js"></script>
+  <script async custom-element="amp-sidebar" src="https://cdn.ampproject.org/v0/amp-sidebar-0.1.js"></script>
+  <script async custom-element="amp-carousel" src="https://cdn.ampproject.org/v0/amp-carousel-0.2.js"></script>
+  <script async custom-element="amp-audio" src="https://cdn.ampproject.org/v0/amp-audio-0.1.js"></script>
+  <script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script>
+  <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+  <script async custom-element="amp-mustache" src="https://cdn.ampproject.org/v0/amp-mustache-0.2.js"></script>
+  
+  <title>Modern News - Tech Revolution</title>
+  <link rel="canonical" href="https://example.com/amp.html">
+  <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
+
+  <style amp-custom>
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text-color: #1f2937;
+      --text-light: #6b7280;
+      --bg-color: #ffffff;
+      --bg-secondary: #f3f4f6;
+      --accent-color: #10b981;
+      --border-color: #e5e7eb;
+      --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --font-sans: "Inter", sans-serif;
+      --font-serif: "Merriweather", serif;
+    }
+
+    /* Dark Mode Variables (Applied via class on body) */
+    body.dark-mode {
+      --primary-color: #3b82f6;
+      --primary-dark: #60a5fa;
+      --text-color: #f3f4f6;
+      --text-light: #9ca3af;
+      --bg-color: #111827;
+      --bg-secondary: #1f2937;
+      --border-color: #374151;
+      --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      line-height: 1.6;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1001;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary-color);
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      padding: 1rem 0;
+    }
+
+    body.dark-mode .site-header {
+      background: rgba(17, 24, 39, 0.9);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem;
+      border-radius: 6px;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary-color);
+      background: var(--bg-secondary);
+    }
+
+    .nav-link.active {
+      color: var(--primary-color);
+    }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-color);
+      padding: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: block; }
+    }
+
+    /* Theme Button */
+    .theme-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-color);
+      padding: 0.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-btn:hover { background-color: var(--bg-secondary); }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .container { grid-template-columns: 2fr 1fr; }
+    }
+
+    /* Article Styles */
+    .category-tag {
+      display: inline-block;
+      background-color: var(--bg-secondary);
+      color: var(--primary-color);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .article-header h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-img {
+      border-radius: 50%;
+    }
+
+    .author-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .publish-date {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* Article Content */
+    .article-content {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: var(--text-color);
+    }
+
+    .article-content p { margin-bottom: 1.5rem; }
+
+    .drop-cap::first-letter {
+      font-size: 3.5rem;
+      float: left;
+      line-height: 0.8;
+      margin-right: 0.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    figure { margin: 2rem 0; }
+
+    .highlight-box {
+      background: var(--bg-secondary);
+      border-left: 4px solid var(--accent-color);
+      padding: 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin: 2rem 0;
+    }
+
+    .highlight-box h3 {
+      font-family: var(--font-sans);
+      margin-bottom: 0.5rem;
+      color: var(--accent-color);
+    }
+
+    .pull-quote {
+      font-size: 1.5rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--primary-color);
+      border-top: 2px solid var(--border-color);
+      border-bottom: 2px solid var(--border-color);
+      padding: 2rem;
+      margin: 3rem 0;
+    }
+
+    /* Ad Banner */
+    .ad-banner {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .ad-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      opacity: 0.8;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .ad-cta {
+      background: white;
+      color: #6366f1;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      margin-top: 1rem;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    /* Video & Accordion */
+    .video-wrapper {
+      margin: 2rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      background: #000;
+    }
+
+    amp-accordion.video-details {
+      margin-bottom: 2rem;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    amp-accordion.video-details h4 {
+      padding: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      border: none;
+      margin: 0;
+      font-size: 1rem;
+      font-family: var(--font-sans);
+      color: var(--primary-color);
+    }
+
+    .details-content {
+      padding: 1rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.95rem;
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    /* Like Button */
+    .like-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 3rem 0;
+      gap: 1rem;
+    }
+
+    .like-btn {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .like-btn.liked {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: white;
+    }
+
+    /* Sidebar Widgets */
+    .sidebar-widget {
+      background: var(--bg-secondary);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar-widget h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .related-item {
+      display: flex;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text-color);
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border-radius: 8px;
+    }
+
+    .related-item amp-img {
+      border-radius: 6px;
+    }
+
+    .related-info h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .newsletter-form input {
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      width: 100%;
+      margin-bottom: 0.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    .newsletter-form button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background-color 0.2s;
+    }
+
+    .newsletter-form button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Gallery Carousel */
+    .gallery-carousel {
+      margin: 2rem 0;
+    }
+
+    /* Audio Player */
+    .audio-player-container {
+      background: var(--bg-secondary);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .audio-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: block;
+      color: var(--text-light);
+    }
+
+    /* Map Container */
+    .map-container {
+      margin: 2rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-secondary);
+      padding: 4rem 0 2rem;
+      margin-top: 4rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin-left: 1.5rem;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-light);
+      font-size: 0.875rem;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary-color);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      border: none;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* AMP Sidebar (Mobile Menu) */
+    amp-sidebar {
+      background: var(--bg-color);
+      width: 80vw;
+      max-width: 300px;
+      padding: 2rem;
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .mobile-nav-links a {
+      text-decoration: none;
+      color: var(--text-color);
+    }
+
+    /* Theme Icons */
+    .icon-moon, .icon-sun { display: none; }
+    body:not(.dark-mode) .icon-moon { display: block; }
+    body.dark-mode .icon-sun { display: block; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .article-header h1 { font-size: 2rem; }
+      .footer-content { flex-direction: column; text-align: center; }
+      .footer-links { flex-direction: column; gap: 1rem; }
+      .footer-links a { margin-left: 0; }
+    }
+  </style>
+</head>
+<body [class]="darkMode ? 'dark-mode' : ''">
+
+  <!-- State Management -->
+  <amp-state id="appState">
+    <script type="application/json">
+      {
+        "darkMode": false,
+        "likeCount": 124,
+        "liked": false
+      }
+    </script>
+  </amp-state>
+
+  <!-- Animations -->
+  <amp-animation id="progressAnim" layout="nodisplay">
+    <script type="application/json">
+      {
+        "duration": "1",
+        "fill": "both",
+        "iterations": "1",
+        "animations": [
+          {
+            "selector": "#progressBar",
+            "keyframes": [
+              { "transform": "scaleX(0)" },
+              { "transform": "scaleX(1)" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </amp-animation>
+
+  <amp-position-observer
+    on="scroll:progressAnim.seekTo(percent=event.percent)"
+    layout="nodisplay">
+  </amp-position-observer>
+
+  <amp-animation id="showBackToTop" layout="nodisplay">
+    <script type="application/json">
+      {
+        "duration": "0.3s",
+        "fill": "both",
+        "animations": [{ "selector": "#backToTopBtn", "keyframes": [{ "opacity": "1", "transform": "translateY(0)", "pointer-events": "auto" }] }]
+      }
+    </script>
+  </amp-animation>
+
+  <amp-animation id="hideBackToTop" layout="nodisplay">
+    <script type="application/json">
+      {
+        "duration": "0.3s",
+        "fill": "both",
+        "animations": [{ "selector": "#backToTopBtn", "keyframes": [{ "opacity": "0", "transform": "translateY(20px)", "pointer-events": "none" }] }]
+      }
+    </script>
+  </amp-animation>
+
+  <div id="marker"></div>
+  <amp-position-observer
+    intersection-ratios="0"
+    on="enter:hideBackToTop.start; exit:showBackToTop.start"
+    layout="nodisplay">
+  </amp-position-observer>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
+
+  <!-- Mobile Sidebar -->
+  <amp-sidebar id="sidebar" layout="nodisplay" side="right">
+    <div class="mobile-menu-header">
+      <div class="logo">⚡ ModernNews</div>
+      <button on="tap:sidebar.close" style="background:none; border:none; cursor:pointer; color:var(--text-color);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html">News</a>
+      <a href="validation.html">Tutorial</a>
+    </nav>
+  </amp-sidebar>
+
+  <header class="site-header" id="top">
+    <div class="header-content">
+      <a href="index.html" class="logo">⚡ ModernNews</a>
+      
+      <button class="mobile-menu-btn" on="tap:sidebar.toggle" aria-label="Open Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">News</a>
+        <a href="validation.html" class="nav-link">Tutorial</a>
+        <button class="theme-btn" 
+                on="tap:AMP.setState({darkMode: !darkMode})" 
+                aria-label="Toggle Dark Mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="main-article">
+      <header class="article-header">
+        <span class="category-tag">Technology</span>
+        <h1>Breaking News: Technology Revolutionizes Web Performance</h1>
+        <div class="meta">
+          <div class="author">
+            <amp-img src="https://i.pravatar.cc/150?img=11" width="48" height="48" alt="John Doe" class="author-img"></amp-img>
+            <div>
+              <span class="author-name">John Doe</span>
+              <span class="publish-date">Nov 21, 2025 · 5 min read</span>
+            </div>
+          </div>
+          <button class="share-btn">Share</button>
+        </div>
+      </header>
+
+      <!-- Audio Player Component -->
+      <div class="audio-player-container">
+        <span class="audio-label">🎧 Listen to this article</span>
+        <amp-audio width="auto" height="50" src="https://storage.googleapis.com/media-session/sintel/snow-fight.mp3" controls>
+          <div fallback>Your browser doesn’t support HTML5 audio</div>
+        </amp-audio>
+      </div>
+
+      <figure class="hero-image">
+        <amp-img src="https://picsum.photos/800/500?random=1" width="800" height="500" layout="responsive" alt="Abstract technology visualization"></amp-img>
+        <figcaption>The digital landscape is evolving faster than ever before.</figcaption>
+      </figure>
+      
+      <div class="article-content">
+        <p class="drop-cap">In an unprecedented development, web technologies continue to evolve at a rapid pace. The digital landscape has transformed dramatically over the past decade, bringing new challenges and opportunities for developers and users alike.</p>
+        
+        <p>Modern websites often suffer from performance issues due to heavy JavaScript frameworks, numerous third-party scripts, large images, and complex CSS. These factors contribute to longer loading times, especially on mobile devices with slower network connections.</p>
+        
+        <div class="ad-banner">
+          <div class="ad-content">
+            <span class="ad-label">Sponsored</span>
+            <h3>Next-Gen Web Hosting</h3>
+            <p>Deploy in seconds. Scale to millions.</p>
+            <a href="#" class="ad-cta">Learn More</a>
+          </div>
+        </div>
+
+        <div class="video-wrapper">
+          <amp-video controls
+            width="800"
+            height="450"
+            layout="responsive"
+            poster="https://picsum.photos/800/450?random=10">
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" type="video/mp4">
+            <div fallback>
+              <p>Your browser does not support HTML5 video.</p>
+            </div>
+          </amp-video>
+        </div>
+        
+        <amp-accordion class="video-details" disable-session-states>
+          <section>
+            <h4>Click for Video Details</h4>
+            <div class="details-content">
+              <p><strong>Duration:</strong> 0:15</p>
+              <p><strong>Resolution:</strong> 1080p HD</p>
+              <p>This video demonstrates the high-speed rendering capabilities of modern web engines in real-time scenarios.</p>
+            </div>
+          </section>
+        </amp-accordion>
+        
+        <figure class="article-image">
+          <amp-img src="https://picsum.photos/800/500?random=2" width="800" height="500" layout="responsive" alt="Coding on a laptop"></amp-img>
+        </figure>
+        
+        <div class="highlight-box">
+          <h3>Did You Know?</h3>
+          <p>Faster websites are directly correlated with higher user engagement and conversion rates. Studies show that a 1-second delay in page response can result in a 7% reduction in conversions.</p>
+        </div>
+
+        <!-- Carousel Component -->
+        <h3>Visual Gallery</h3>
+        <div class="gallery-carousel">
+          <amp-carousel width="800" height="450" layout="responsive" type="slides" autoplay delay="3000" role="region" aria-label="Image Gallery">
+            <amp-img src="https://picsum.photos/800/450?random=2" width="800" height="450" layout="responsive" alt="Gallery Image 1"></amp-img>
+            <amp-img src="https://picsum.photos/800/450?random=3" width="800" height="450" layout="responsive" alt="Gallery Image 2"></amp-img>
+            <amp-img src="https://picsum.photos/800/450?random=4" width="800" height="450" layout="responsive" alt="Gallery Image 3"></amp-img>
+          </amp-carousel>
+        </div>
+
+        <p class="pull-quote">"The future of the web is not just about speed, but about creating seamless, accessible experiences for everyone."</p>
+
+        <!-- Iframe Component (Map) -->
+        <div class="map-container">
+          <h3>Global Impact</h3>
+          <p>Technology hubs across the world are adopting these standards.</p>
+          <amp-iframe width="600" height="400"
+              layout="responsive"
+              sandbox="allow-scripts allow-same-origin allow-popups"
+              frameborder="0"
+              src="https://maps.google.com/maps?q=Silicon+Valley&t=&z=13&ie=UTF8&iwloc=&output=embed">
+              <amp-img layout="fill" src="https://picsum.photos/800/450?random=5" placeholder></amp-img>
+          </amp-iframe>
+        </div>
+
+        <figure class="article-image">
+          <amp-img src="https://picsum.photos/800/500?random=3" width="800" height="500" layout="responsive" alt="Server room"></amp-img>
+        </figure>
+        
+        <p>Performance optimization has become crucial for websites. Users expect instant gratification, and slow-loading pages lead to higher bounce rates, lower conversion rates, and poor user experience overall.</p>
+      </div>
+
+      <!-- Related Articles Section -->
+      <div class="sidebar-widget" style="margin-top: 3rem; background: var(--bg-secondary); padding: 1.5rem; border-radius: 12px;">
+        <h3>Related Articles</h3>
+        <div class="related-list">
+          <a href="#" class="related-item">
+            <amp-img src="https://picsum.photos/100/100?random=4" width="60" height="60" alt="Mobile"></amp-img>
+            <div class="related-info">
+              <h4>The Future of Mobile Web</h4>
+              <span>4 min read</span>
+            </div>
+          </a>
+          <a href="#" class="related-item">
+            <amp-img src="https://picsum.photos/100/100?random=5" width="60" height="60" alt="Speed"></amp-img>
+            <div class="related-info">
+              <h4>Speed Optimization 2025</h4>
+              <span>6 min read</span>
+            </div>
+          </a>
+          <a href="#" class="related-item">
+            <amp-img src="https://picsum.photos/100/100?random=6" width="60" height="60" alt="SEO"></amp-img>
+            <div class="related-info">
+              <h4>Page Speed & SEO</h4>
+              <span>3 min read</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="sticky-sidebar">
+        <!-- Removed Related Articles from here (moved to main article) -->
+
+        <div class="sidebar-widget newsletter-widget">
+          <h3>Stay Updated</h3>
+          <p>Join 50,000+ readers getting the latest tech insights delivered weekly.</p>
+          <form class="newsletter-form" method="post" action-xhr="/api/subscribe" target="_top">
+            <input type="email" name="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe Now</button>
+            <div submit-success>
+              <template type="amp-mustache">
+                <div style="color: green; margin-top: 10px;">Thanks for subscribing!</div>
+              </template>
+            </div>
+            <div submit-error>
+              <template type="amp-mustache">
+                <div style="color: red; margin-top: 10px;">Subscription failed!</div>
+              </template>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h2>⚡ ModernNews</h2>
+        <p>Delivering the fastest tech news since 2025.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Modern News Demo. All rights reserved.
+    </div>
+  </footer>
+
+  <button id="backToTopBtn" class="back-to-top" on="tap:top.scrollTo(duration=200)" aria-label="Back to Top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Analytics Component -->
+  <amp-analytics type="googleanalytics">
+    <script type="application/json">
+    {
+      "vars": {
+        "account": "UA-XXXXX-Y"
+      },
+      "triggers": {
+        "trackPageview": {
+          "on": "visible",
+          "request": "pageview"
+        }
+      }
+    }
+    </script>
+  </amp-analytics>
+</body>
+</html>

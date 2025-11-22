@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation & Testing - ModernNews</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Progress bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo">⚡ ModernNews</div>
+
+            <!-- Mobile menu button -->
+            <button class="mobile-menu-btn" aria-label="Open Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">News</a>
+                <a href="validation.html" class="nav-link active">Tutorial</a>
+
+                <!-- Dark mode toggle -->
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">⚡ ModernNews</div>
+
+            <button class="close-menu-btn">
+                ✖
+            </button>
+        </div>
+
+        <nav class="mobile-nav-links">
+            <a href="index.html">News</a>
+            <a href="validation.html">Tutorial</a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <article class="main-article">
+
+            <!-- STEP 1 -->
+            <section class="validation-content fade-in-up">
+                <div class="step-header">
+                    <h1>Step 1: Setup</h1>
+                </div>
+
+                <div class="step-body">
+                    <p>Set up your workspace and project files.</p>
+
+                    <h2 class="method-title">1. Install Tools</h2>
+                    <ul>
+                        <li>VS Code (recommended)</li>
+                        <li>Live Server / XAMPP</li>
+                    </ul>
+
+                    <h2 class="method-title">2. Project Structure</h2>
+
+                    <div class="code-block">
+                        <code>
+                            /project<br>
+                            ├── index.html<br>
+                            ├── validation.html<br>
+                            ├── styles.css<br>
+                            └── script.js
+                        </code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="validation-content fade-in-up">
+                <div class="step-header">
+                    <h1>Step 2: Development</h1>
+                </div>
+
+                <div class="step-body">
+                    <h2 class="method-title">Build Layout</h2>
+
+                    <div class="code-block">
+                        <code>
+                            &lt;section class="news-card"&gt;<br>
+                            &nbsp;&nbsp;&lt;h3&gt;Title&lt;/h3&gt;<br>
+                            &nbsp;&nbsp;&lt;p&gt;Content&lt;/p&gt;<br>
+                            &lt;/section&gt;
+                        </code>
+                    </div>
+
+                    <h2 class="method-title">Dark Mode</h2>
+
+                    <div class="code-block">
+                        <code>
+                            document.getElementById("themeToggle").onclick = () => {<br>
+                            &nbsp;&nbsp;document.body.classList.toggle("dark");<br>
+                            };
+                        </code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3 -->
+            <section class="validation-content fade-in-up">
+                <div class="step-header">
+                    <h1>Step 3: Validation & Testing</h1>
+                </div>
+
+                <div class="step-body">
+
+                    <h2 class="method-title">Method 1: Browser Console</h2>
+                    <p>Add <code>#development=1</code> to your URL:</p>
+
+                    <div class="code-block">
+                        <code>http://localhost:8000/page.html#development=1</code>
+                    </div>
+
+                    <h2 class="method-title">Method 2: Online Validator</h2>
+
+                    <div class="code-block">
+                        <code>https://validator.w3.org/</code>
+                    </div>
+
+                    <h2 class="method-title">Method 3: Responsive Test</h2>
+                    <p>Use Chrome DevTools → Mobile View.</p>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sticky-sidebar">
+                <div class="sidebar-widget">
+                    <h3>Documentation</h3>
+                    <ul class="related-list">
+
+                        <li><a href="#" class="related-item"><h4>Step 1: Setup</h4></a></li>
+                        <li><a href="#" class="related-item"><h4>Step 2: Development</h4></a></li>
+                        <li><a href="#" class="related-item active-item"><h4>Step 3: Validation</h4></a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>⚡ ModernNews</h2>
+                <p>Delivering the fastest tech news since 2025.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Modern News Demo.
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Back to Top">⬆</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

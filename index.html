@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern News - Tech Revolution</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo">⚡ ModernNews</div>
+            
+            <!-- Added Mobile Menu Button -->
+            <button class="mobile-menu-btn" aria-label="Open Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+
+            <!-- Added navigation menu -->
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link active">News</a>
+                <a href="validation.html" class="nav-link">Tutorial</a>
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Added Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">⚡ ModernNews</div>
+            <button class="close-menu-btn" style="background:none; border:none; cursor:pointer; color:var(--text-color);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="index.html">News</a>
+            <a href="validation.html">Tutorial</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <article class="main-article">
+            <header class="article-header fade-in-up">
+                <span class="category-tag">Technology</span>
+                <h1>Breaking News: Technology Revolutionizes Web Performance</h1>
+                <div class="meta">
+                    <div class="author">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="John Doe" class="author-img">
+                        <div>
+                            <span class="author-name">John Doe</span>
+                            <span class="publish-date">Nov 21, 2025 · 5 min read</span>
+                        </div>
+                    </div>
+                    <div class="share-buttons">
+                        <button class="share-btn">Share</button>
+                    </div>
+                </div>
+            </header>
+
+            <figure class="hero-image reveal-image">
+                <img src="https://picsum.photos/800/500?random=1" alt="Abstract technology visualization">
+                <figcaption>The digital landscape is evolving faster than ever before.</figcaption>
+            </figure>
+            
+            <div class="article-content">
+                <p class="drop-cap fade-in-up">In an unprecedented development, web technologies continue to evolve at a rapid pace. The digital landscape has transformed dramatically over the past decade, bringing new challenges and opportunities for developers and users alike.</p>
+                
+                <p class="fade-in-up">Modern websites often suffer from performance issues due to heavy JavaScript frameworks, numerous third-party scripts, large images, and complex CSS. These factors contribute to longer loading times, especially on mobile devices with slower network connections.</p>
+                
+                <div class="ad-banner fade-in-up">
+                    <div class="ad-content">
+                        <span class="ad-label">Sponsored</span>
+                        <h3>Next-Gen Web Hosting</h3>
+                        <p>Deploy in seconds. Scale to millions.</p>
+                        <button class="ad-cta">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Added video section with details toggle -->
+                <div class="video-wrapper fade-in-up">
+                    <video controls poster="https://picsum.photos/800/450?random=10">
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <details class="video-details fade-in-up">
+                    <summary>Click for Video Details</summary>
+                    <div class="details-content">
+                        <p><strong>Duration:</strong> 0:15</p>
+                        <p><strong>Resolution:</strong> 1080p HD</p>
+                        <p>This video demonstrates the high-speed rendering capabilities of modern web engines in real-time scenarios.</p>
+                    </div>
+                </details>
+                
+                <figure class="article-image reveal-image">
+                    <img src="https://picsum.photos/800/500?random=2" alt="Coding on a laptop">
+                </figure>
+                
+                <div class="highlight-box fade-in-up">
+                    <h3>⚡ Performance Insight</h3>
+                    <p>Optimized pages load <strong>2-9x faster</strong> than regular pages! This version uses modern CSS animations and Intersection Observers to deliver a smooth, app-like experience without the bloat.</p>
+                </div>
+                
+                <p class="fade-in-up">Performance optimization has become crucial for websites. Users expect instant gratification, and slow-loading pages lead to higher bounce rates, lower conversion rates, and poor user experience overall.</p>
+                
+                <!-- Added Like Button Section -->
+                <div class="like-section fade-in-up">
+                    <button class="like-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <span>Like</span>
+                        <span class="like-count">124</span>
+                    </button>
+                </div>
+
+                <blockquote class="pull-quote fade-in-up">
+                    "The future of the web lies in finding the perfect balance between functionality and performance."
+                </blockquote>
+                
+                <p class="fade-in-up">Various solutions have emerged to address these performance challenges. From Progressive Web Apps (PWAs) to server-side rendering, developers have many tools at their disposal. However, each solution comes with its own trade-offs and implementation complexity.</p>
+                
+                <figure class="article-image reveal-image">
+                    <img src="https://picsum.photos/800/500?random=3" alt="Server room">
+                </figure>
+                
+                <p class="fade-in-up">Performance optimization has become crucial for websites. Users expect instant gratification, and slow-loading pages lead to higher bounce rates, lower conversion rates, and poor user experience overall.</p>
+            </div>
+        </article>
+
+        <aside class="sidebar">
+            <div class="sticky-sidebar">
+                <div class="sidebar-widget fade-in-up">
+                    <h3>Related Articles</h3>
+                    <ul class="related-list">
+                        <li>
+                            <a href="#" class="related-item">
+                                <img src="https://picsum.photos/100/100?random=4" alt="Mobile">
+                                <div class="related-info">
+                                    <h4>The Future of Mobile Web</h4>
+                                    <span>4 min read</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="related-item">
+                                <img src="https://picsum.photos/100/100?random=5" alt="Speed">
+                                <div class="related-info">
+                                    <h4>Speed Optimization 2025</h4>
+                                    <span>6 min read</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="related-item">
+                                <img src="https://picsum.photos/100/100?random=6" alt="SEO">
+                                <div class="related-info">
+                                    <h4>Page Speed & SEO</h4>
+                                    <span>3 min read</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget newsletter-widget fade-in-up">
+                    <h3>Stay Updated</h3>
+                    <p>Get the latest tech news delivered to your inbox.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>⚡ ModernNews</h2>
+                <p>Delivering the fastest tech news since 2025.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Modern News Demo. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Added Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
